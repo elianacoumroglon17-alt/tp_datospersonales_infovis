@@ -122,9 +122,12 @@
   var BAJADA = [-34.158650, -58.977434];  // donde bajo del micro
 
   var mapa = L.map('mapa', { scrollWheelZoom:false });
-  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-    subdomains: 'abcd',
-    attribution: '© OpenStreetMap © CARTO'
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16,
+    attribution: 'Tiles © Esri'
+  }).addTo(mapa);
+  L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16
   }).addTo(mapa);
 
   var punto = { radius:8, color:'#ffffff', weight:2, fillColor:'#6a3d9a', fillOpacity:1 };
