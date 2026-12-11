@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El registro de mis mañanas</title>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 <style>
   :root { --fondo:#faf9fc; --tarjeta:#ffffff; --titulo:#2d2540; --texto:#6b6578; --borde:#e4e0ec; --violeta:#6a3d9a; }
   * { box-sizing: border-box; }
@@ -12,7 +13,6 @@
   h1, h2 { color:var(--titulo); line-height:1.25; }
   section { background:var(--tarjeta); border:1px solid var(--borde); border-radius:12px; padding:24px; margin-top:32px; }
   iframe { width:100%; border:none; }
-  .pendiente { border:2px dashed var(--borde); border-radius:8px; padding:40px; text-align:center; }
   footer { margin-top:40px; font-size:.9rem; }
 
   .tarjetas { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:32px; }
@@ -20,6 +20,10 @@
   .tarjeta .numero { font-size:2.4rem; font-weight:700; color:var(--violeta); line-height:1.1; }
   .tarjeta .rotulo { margin-top:6px; font-weight:600; color:var(--titulo); }
   .tarjeta .detalle { margin-top:2px; font-size:.9rem; }
+
+  #mapa { height:320px; border-radius:8px; margin-top:12px; }
+  .distancia { margin:0; font-size:1.1rem; color:var(--titulo); }
+  .distancia b { color:var(--violeta); }
 </style>
 </head>
 <body>
@@ -27,7 +31,7 @@
   <h1>El registro de mis mañanas</h1>
   <p>Registré a qué hora llegué a la oficina entre el 1 de septiembre y el 1 de diciembre de 2026.
      Viajo en el micro de la empresa y los viernes trabajo desde casa.
-      Recorro 75km en cada viaje desde/hacia Siderca.</p>
+     Recorro 75 km en cada viaje desde/hacia Siderca.</p>
 
   <div class="tarjetas">
     <div class="tarjeta">
@@ -37,8 +41,8 @@
     </div>
     <div class="tarjeta">
       <div class="numero">8:38</div>
-      <div class="rotulo">horario promedio de llegada</div>
-      <div class="detalle"></div>
+      <div class="rotulo">horario típico de llegada</div>
+      <div class="detalle">la mediana de los 42 días</div>
     </div>
     <div class="tarjeta">
       <div class="numero">37 de 42</div>
@@ -57,10 +61,16 @@
     </div>
     <div class="tarjeta">
       <div class="numero">4</div>
-      <div class="rotulo">días llegué tarde</div>
+      <div class="rotulo">días que llegué tarde</div>
       <div class="detalle">después de las 8:45</div>
     </div>
   </div>
+
+  <section>
+    <h2>Mi recorrido</h2>
+    <p class="distancia"><b>75 km</b> por sentido · <b>150 km</b> por día de ida y vuelta</p>
+    <div id="mapa"></div>
+  </section>
 
   <section>
     <h2>¿Cómo cambió mi hora de llegada?</h2>
@@ -105,5 +115,32 @@
 
   <footer>Trabajo Práctico Datos Personales - Eliana Gómez Coumroglon</footer>
 </main>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  var SUBIDA = [-34.568126, -58.487366];  // donde subo al micro
+  var BAJADA = [-34.158650, -58.977434];  // donde bajo del micro
+
+  var mapa = L.map('mapa', { scrollWheelZoom:false });
+  L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+    subdomains: 'abcd',
+    attribution: '© OpenStreetMap © CARTO'
+  }).addTo(mapa);
+
+  var punto = { radius:8, color:'#ffffff', weight:2, fillColor:'#6a3d9a', fillOpacity:1 };
+  L.circleMarker(SUBIDA, punto).addTo(mapa).bindTooltip('Subo al micro');
+  L.circleMarker(BAJADA, punto).addTo(mapa).bindTooltip('Bajo del micro');
+  mapa.fitBounds([SUBIDA, BAJADA], { padding:[30,30] });
+
+  var url = 'https://router.project-osrm.org/route/v1/driving/' +
+    SUBIDA[1] + ',' + SUBIDA[0] + ';' + BAJADA[1] + ',' + BAJADA[0] +
+    '?overview=full&geometries=geojson';
+
+  fetch(url).then(function (r) { return r.json(); }).then(function (d) {
+    L.geoJSON(d.routes[0].geometry, { style:{ color:'#6a3d9a', weight:4 } }).addTo(mapa);
+  }).catch(function () {
+    L.polyline([SUBIDA, BAJADA], { color:'#6a3d9a', weight:3, dashArray:'6 8' }).addTo(mapa);
+  });
+</script>
 </body>
 </html>
