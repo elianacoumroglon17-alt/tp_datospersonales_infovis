@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>El registro de mis mañanas</title>
 <style>
-  :root { --fondo:#faf9fc; --tarjeta:#ffffff; --titulo:#2d2540; --texto:#6b6578; --borde:#e4e0ec; }
+  :root { --fondo:#faf9fc; --tarjeta:#ffffff; --titulo:#2d2540; --texto:#6b6578; --borde:#e4e0ec; --violeta:#6a3d9a; }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--fondo); color:var(--texto); font-family:system-ui,"Segoe UI",Roboto,sans-serif; line-height:1.6; }
   main { max-width:860px; margin:0 auto; padding:48px 20px; }
@@ -14,6 +14,12 @@
   iframe { width:100%; border:none; }
   .pendiente { border:2px dashed var(--borde); border-radius:8px; padding:40px; text-align:center; }
   footer { margin-top:40px; font-size:.9rem; }
+
+  .tarjetas { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px; margin-top:32px; }
+  .tarjeta { background:var(--tarjeta); border:1px solid var(--borde); border-radius:12px; padding:20px; }
+  .tarjeta .numero { font-size:2.4rem; font-weight:700; color:var(--violeta); line-height:1.1; }
+  .tarjeta .rotulo { margin-top:6px; font-weight:600; color:var(--titulo); }
+  .tarjeta .detalle { margin-top:2px; font-size:.9rem; }
 </style>
 </head>
 <body>
@@ -22,14 +28,48 @@
   <p>Registré a qué hora llegué a la oficina entre el 1 de septiembre y el 1 de diciembre de 2026.
      Viajo en el micro de la empresa y los viernes trabajo desde casa.</p>
 
+  <div class="tarjetas">
+    <div class="tarjeta">
+      <div class="numero">42</div>
+      <div class="rotulo">días en la oficina</div>
+      <div class="detalle">del 1/9 al 1/12 de 2026</div>
+    </div>
+    <div class="tarjeta">
+      <div class="numero">8:38</div>
+      <div class="rotulo">mi hora de llegada típica</div>
+      <div class="detalle">la mediana de los 42 días</div>
+    </div>
+    <div class="tarjeta">
+      <div class="numero">37 de 42</div>
+      <div class="rotulo">llegadas entre 8:30 y 8:45</div>
+      <div class="detalle">el 88% de los días</div>
+    </div>
+    <div class="tarjeta">
+      <div class="numero">8:29</div>
+      <div class="rotulo">mi llegada más temprana</div>
+      <div class="detalle">lunes 21 de septiembre</div>
+    </div>
+    <div class="tarjeta">
+      <div class="numero">9:38</div>
+      <div class="rotulo">mi llegada más tarde</div>
+      <div class="detalle">jueves 5 de noviembre, 60 minutos después de lo típico</div>
+    </div>
+    <div class="tarjeta">
+      <div class="numero">4</div>
+      <div class="rotulo">días que llegué tarde</div>
+      <div class="detalle">después de las 8:45</div>
+    </div>
+  </div>
+
   <section>
+    <h2>¿Cómo cambió mi hora de llegada?</h2>
     <div style="min-height:449px" id="datawrapper-vis-ulscx">
       <script type="text/javascript" defer src="https://datawrapper.dwcdn.net/ulscx/embed.js" charset="utf-8" data-target="#datawrapper-vis-ulscx"></script></div>
   </section>
 
   <section>
     <h2>¿El día de la semana afecta el horario de llegada?</h2>
-    <object data="grafico_rawgraphs.svg"></object>
+    <object data="grafico_rawgraphs.svg" style="width:100%"></object>
   </section>
 
   <section>
@@ -60,7 +100,6 @@
     <div class="flourish-embed flourish-chart" data-src="visualisation/31225773">
     <script src="https://public.flourish.studio/resources/embed.js"></script>
     <noscript><img src="https://public.flourish.studio/visualisation/31225773/thumbnail" width="100%" alt="chart visualization" /></noscript></div>
-    <div class="flourish-fallback" data-for="visualisation/31225773"><a href="https://public.flourish.studio/visualisation/31225773/visualisation.json?ref=embed-script">https://public.flourish.studio/visualisation/31225773/visualisation.json?ref=embed-script</a></div>
   </section>
 
   <footer>Trabajo Práctico Datos Personales - Eliana Gómez Coumroglon</footer>
